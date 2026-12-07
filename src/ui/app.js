@@ -345,7 +345,7 @@ function renderRingInfo(r) {
   }
   const pitchLine = (p, strip, src) => `${term('spacing', 'Ring spacing')} along a row <b>${fmt('ring', p.along)}</b>` +
     (strip ? '' : ` · row to row <b>${fmt('ring', p.across)}</b> · ${Math.round(10000 / (p.along * p.across))} rings per 10 × 10 cm` +
-      ` (for comparison, a supplier lists 328 for 16 AWG at AR 4.2${cite('metalDesignz')})`) +
+      ` (for comparison, a supplier lists 328 for 16 SWG × 1/4″ ID${cite('metalDesignz')})`) +
     ` · <i>${p.source}</i>${p.source.startsWith('swatch') ? '' : cite(...src)}`;
   $('#pitchMain').innerHTML = '4-in-1: ' + pitchLine(r.mainPitch, false, ['mailRpi']);
   $('#pitchSupport').innerHTML = '6-in-1: ' + pitchLine(r.supportPitch, true, []);

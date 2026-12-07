@@ -19,9 +19,11 @@ export const WEAVES = {
       { below: 6.0, level: 'good', text: 'within the 4–6 range used for clothing', src: ['mailE41'] },
       { below: Infinity, level: 'warn', text: 'above the 4–6 clothing range; no published maximum — expect a more open, stretchier sheet', src: ['mailE41'] },
     ],
-    // Derived from a published relaxed AR 5.5 swatch (WD 1.6 mm, ID 8.79 mm):
+    // Derived from a published AR 5.5 swatch (WD 1.6 mm, ID 8.79 mm), measured
+    // "with the weave stretched out fully" along the rows, edge to edge:
     // 14 rings along a row over 149.4 mm, 13 rows over 84.9 mm
-    // (mailleartisans.org article 647). Linked-neighbour distance then comes
+    // (mailleartisans.org article 647). Scaled by ID alone, this lands within
+    // 15% of The Chain Mail Guy's coverage table from 1/8" to 1/2" ID. Linked-neighbour distance then comes
     // out at 0.96 × ID, which matches the physical limit of ~1 × ID for two
     // interlocked rings pulled taut, so the lattice is self-consistent.
     alongFactor: 1.21,
