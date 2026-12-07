@@ -53,13 +53,14 @@ export const SOURCES = {
     quotes: [
       'Shirt formula in the page script: area in² = (chest + 6) × length + (arm + 4) × sleeve × 2; dress uses overbust + 8.',
       '4-in-1 coverage, e.g. 1/16″ × 1/4″: 2400 rings/ft², 1/16″ × 3/8″: 1200, 14 AWG × 1/2″: 750. "For 6-in-1, double the pricing".',
+      'Same table, smaller rings: .040″ × 3/16″: "4800 rings/sq. ft."; .035″ × 1/8″: "12,000 rings/sq. ft."',
     ],
   },
   metalDesignz: {
     title: 'Anodized aluminum jump rings 16 gauge 1/4″',
     publisher: 'Metal Designz',
     url: 'https://www.metaldesignz.com/anodized-aluminum-jump-rings-16-gauge-1-4/',
-    quotes: ['"AR=4.2" … "European 4-1 (3050 rings per sq/ft)"'],
+    quotes: ['Listed under "16 SWG Gauge"; "1/4\" inner diameter", "AR=4.2" … "European 4-1(3050 rings per sq/ft)"'],
   },
   ironskin: {
     title: 'Chainmail weight, cost and time — FAQ',

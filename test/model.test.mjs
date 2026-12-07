@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cupLayout, buildCup, rowHint } from '../src/model/triangleCup.js';
 import { ringStats } from '../src/model/rings.js';
-import { resolvePitch, WEAVES } from '../src/model/weaves.js';
+import { resolvePitch, WEAVES, publishedCoverageNear } from '../src/model/weaves.js';
 import { DEFAULT_PROJECT, computeBra } from '../src/model/bra.js';
 
 const close = (a, b, tol) => assert.ok(Math.abs(a - b) <= tol, `${a} ≉ ${b}`);
@@ -133,4 +133,25 @@ test('bridge styles: auto picks one ring for a tiny gap, odd vertical rows other
   assert.equal(r.bridge.rings, 3 * p.construction.supportRows);
   p.construction.bridgeStyle = 'ring'; // forced
   assert.equal(computeBra(p).bridge.rings, 1);
+});
+
+test('4-in-1 default spacing stays within 20% of every published coverage figure', () => {
+  // One AR 5.5 swatch scaled by ID alone; the sources it is checked against
+  // disagree with each other by 27% at 1/4" ID, so 20% is the honest bar.
+  const pub = WEAVES.e41.publishedCoverage;
+  assert.ok(pub.length >= 5, 'too few published figures to cross-check against');
+  for (const c of pub) {
+    const p = resolvePitch(WEAVES.e41, { wd: 1.6, id: c.id });
+    const perSqFt = 92903.04 / (p.along * p.across);
+    const dev = perSqFt / c.perSqFt - 1;
+    assert.ok(Math.abs(dev) <= 0.2, `${c.idLabel} ID (${c.src}): model ${Math.round(perSqFt)}/ft² vs published ${c.perSqFt} (${(dev * 100).toFixed(0)}%)`);
+  }
+});
+
+test('published coverage is offered only for rings of about the same size', () => {
+  const quarter = publishedCoverageNear(WEAVES.e41, 6.35);
+  assert.deepEqual(quarter.map(c => Math.round(c.per100cm2)).sort(), [258, 328]);
+  assert.equal(publishedCoverageNear(WEAVES.e41, 6.35 * 1.06).length, 0, '6% larger is not "about the same"');
+  assert.equal(publishedCoverageNear(WEAVES.e41, 8.0).length, 0);
+  assert.deepEqual(publishedCoverageNear(WEAVES.e61, 6.35), []);
 });
