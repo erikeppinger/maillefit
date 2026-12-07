@@ -344,7 +344,8 @@ function renderRingInfo(r) {
         `${term('od', 'Outer diameter')} <b>${fmt('ring', s.stats.od)}</b> · ${s.stats.mass.toFixed(3)} g per ring · wire usually sold in ${term('gauge', s.material.gauge)} sizes`;
   }
   const pitchLine = (p, strip, src) => `${term('spacing', 'Ring spacing')} along a row <b>${fmt('ring', p.along)}</b>` +
-    (strip ? '' : ` · row to row <b>${fmt('ring', p.across)}</b> · ${Math.round(10000 / (p.along * p.across))} rings per 10 × 10 cm`) +
+    (strip ? '' : ` · row to row <b>${fmt('ring', p.across)}</b> · ${Math.round(10000 / (p.along * p.across))} rings per 10 × 10 cm` +
+      ` (for comparison, a supplier lists 328 for 16 AWG at AR 4.2${cite('metalDesignz')})`) +
     ` · <i>${p.source}</i>${p.source.startsWith('swatch') ? '' : cite(...src)}`;
   $('#pitchMain').innerHTML = '4-in-1: ' + pitchLine(r.mainPitch, false, ['mailRpi']);
   $('#pitchSupport').innerHTML = '6-in-1: ' + pitchLine(r.supportPitch, true, []);

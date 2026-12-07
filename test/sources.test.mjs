@@ -49,7 +49,6 @@ import { SOURCES, SOURCE_ORDER, UNSOURCED, sourceNumber } from '../src/model/sou
 
 /** Sources in the Sources panel that no figure in the UI cites. Each needs a true reason; prefer citing or dropping it. */
 const BACKGROUND_ONLY = {
-  metalDesignz: 'UNRESOLVED: listed in the Sources panel, cited by no figure and checked by no test — cite it beside ring coverage or drop it',
   ironskin: 'whole-garment ring count (~30,000) cross-checked in test/garments.test.mjs; not quoted in the UI',
 };
 
