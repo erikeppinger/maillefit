@@ -1,6 +1,6 @@
 [package]
 name = "maillefit"
-version = "0.5.4"
+version = "0.5.5"
 description = "Chainmail garment designer"
 edition = "2021"
 
