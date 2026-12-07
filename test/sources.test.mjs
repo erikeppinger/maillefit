@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { SOURCES, SOURCE_ORDER, UNSOURCED, sourceNumber } from '../src/model/sources.js';
 
 /*
@@ -46,13 +47,13 @@ import { SOURCES, SOURCE_ORDER, UNSOURCED, sourceNumber } from '../src/model/sou
  * need the sources themselves, and stay a human job.
  */
 
-/** Sources listed for the reader and used as cross-checks in other tests, but not cited inline in the UI. */
+/** Sources in the Sources panel that no figure in the UI cites. Each needs a true reason; prefer citing or dropping it. */
 const BACKGROUND_ONLY = {
-  metalDesignz: 'rings-per-sq-ft cross-check in test/model.test.mjs; not quoted in the UI',
-  ironskin: 'whole-garment ring/weight ranges cross-checked in test/garments.test.mjs; not quoted in the UI',
+  metalDesignz: 'UNRESOLVED: listed in the Sources panel, cited by no figure and checked by no test — cite it beside ring coverage or drop it',
+  ironskin: 'whole-garment ring count (~30,000) cross-checked in test/garments.test.mjs; not quoted in the UI',
 };
 
-const SRC_DIR = new URL('../src/', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
+const SRC_DIR = fileURLToPath(new URL('../src/', import.meta.url));
 
 function jsFiles(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap(e =>
