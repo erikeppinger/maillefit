@@ -1,6 +1,7 @@
 import { DEFAULT_PROJECT, computeBra } from '../model/bra.js';
 import { MATERIALS, AWG, SWG, RING_PRESETS, RING_PRESET_FILE_TYPE } from '../model/rings.js';
 import { rowHint } from '../model/triangleCup.js';
+import { WEAVES, publishedCoverageNear } from '../model/weaves.js';
 import { SOURCES, SOURCE_ORDER, UNSOURCED, sourceNumber } from '../model/sources.js';
 import { MEASUREMENTS, POINTS } from './measurements.js';
 import { drawGuide, highlightGuide, guideNumber, drawPattern, highlightRow } from './diagrams.js';
@@ -343,9 +344,16 @@ function renderRingInfo(r) {
       : `${term('ar', 'Aspect ratio')} <b>${s.stats.ar.toFixed(2)}</b> for ${s.weave.name}: ${verdict}<br>` +
         `${term('od', 'Outer diameter')} <b>${fmt('ring', s.stats.od)}</b> · ${s.stats.mass.toFixed(3)} g per ring · wire usually sold in ${term('gauge', s.material.gauge)} sizes`;
   }
+  // published coverage for a 4-in-1 ring of about this size, as a range when the sources disagree
+  const publishedNote = id => {
+    const near = publishedCoverageNear(WEAVES.e41, id);
+    if (!near.length) return '';
+    const n = near.map(c => Math.round(c.per100cm2)), lo = Math.min(...n), hi = Math.max(...n);
+    return ` (published for ${near[0].idLabel} ID: ${lo === hi ? lo : `${lo}–${hi}`}${cite(...new Set(near.flatMap(c => c.src)))})`;
+  };
   const pitchLine = (p, strip, src) => `${term('spacing', 'Ring spacing')} along a row <b>${fmt('ring', p.along)}</b>` +
     (strip ? '' : ` · row to row <b>${fmt('ring', p.across)}</b> · ${Math.round(10000 / (p.along * p.across))} rings per 10 × 10 cm` +
-      ` (for comparison, a supplier lists 328 for 16 SWG × 1/4″ ID${cite('metalDesignz')})`) +
+      publishedNote(r.sets.main.spec.id)) +
     ` · <i>${p.source}</i>${p.source.startsWith('swatch') ? '' : cite(...src)}`;
   $('#pitchMain').innerHTML = '4-in-1: ' + pitchLine(r.mainPitch, false, ['mailRpi']);
   $('#pitchSupport').innerHTML = '6-in-1: ' + pitchLine(r.supportPitch, true, []);

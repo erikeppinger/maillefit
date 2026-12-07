@@ -29,6 +29,16 @@ export const WEAVES = {
     alongFactor: 1.21,
     acrossFactor: 0.74,
     source: 'estimate from AR 5.5 reference swatch',
+    // Published 4-in-1 coverage by inner diameter, shown beside our estimate
+    // for a ring of about the same size and used as a cross-check in the tests.
+    publishedCoverage: [
+      { id: 3.175, idLabel: '1/8″', perSqFt: 12000, src: ['chainMailGuy'] },
+      { id: 4.7625, idLabel: '3/16″', perSqFt: 4800, src: ['chainMailGuy'] },
+      { id: 6.35, idLabel: '1/4″', perSqFt: 2400, src: ['chainMailGuy'] },
+      { id: 6.35, idLabel: '1/4″', perSqFt: 3050, src: ['metalDesignz'] },
+      { id: 9.525, idLabel: '3/8″', perSqFt: 1200, src: ['chainMailGuy'] },
+      { id: 12.7, idLabel: '1/2″', perSqFt: 750, src: ['chainMailGuy'] },
+    ],
   },
   e61: {
     id: 'e61',
@@ -47,6 +57,13 @@ export const WEAVES = {
     source: 'unsourced rough estimate — calibrate',
   },
 };
+
+/** Published coverage for rings within 5% of this inner diameter, as rings per 10 × 10 cm. */
+export function publishedCoverageNear(weave, id) {
+  return (weave.publishedCoverage ?? [])
+    .filter(c => Math.abs(c.id - id) <= 0.05 * c.id)
+    .map(c => ({ ...c, per100cm2: c.perSqFt / 9.290304 }));
+}
 
 export function defaultPitch(weave, ring) {
   return {
